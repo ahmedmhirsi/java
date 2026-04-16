@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.smartnexus.ui.MainController">
+    
+    <top>
+        <VBox styleClass="header">
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="New Meeting" onAction="#handleNewMeeting"/>
+                    <MenuItem text="New Channel" onAction="#handleNewChannel"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Edit">
+                    <MenuItem text="Refresh" onAction="#handleRefresh"/>
+                </Menu>
+                <Menu text="View">
+                    <MenuItem text="Meetings" onAction="#handleViewMeetings"/>
+                    <MenuItem text="Messages" onAction="#handleViewMessages"/>
+                    <MenuItem text="Channels" onAction="#handleViewChannels"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+            <HBox styleClass="toolbar" spacing="10">
+                <Button text="New Meeting" onAction="#handleNewMeeting" styleClass="primary-button"/>
+                <Button text="New Channel" onAction="#handleNewChannel" styleClass="primary-button"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="Refresh" onAction="#handleRefresh"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="SmartNexus" styleClass="app-title"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <left>
+        <VBox styleClass="sidebar" spacing="5">
+            <TitledPane text="Navigation" expanded="true" collapsible="false">
+                <VBox spacing="5">
+                    <Button text="Dashboard" onAction="#handleDashboard" maxWidth="Infinity" styleClass="nav-button"/>
+                    <Button text="Meetings" onAction="#handleViewMeetings" maxWidth="Infinity" styleClass="nav-button"/>
+                    <Button text="Messages" onAction="#handleViewMessages" maxWidth="Infinity" styleClass="nav-button"/>
+                    <Button text="Channels" onAction="#handleViewChannels" maxWidth="Infinity" styleClass="nav-button"/>
+                </VBox>
+            </TitledPane>
+            
+            <TitledPane text="Quick Actions" expanded="true" collapsible="false">
+                <VBox spacing="5">
+                    <Button text="Schedule Meeting" onAction="#handleNewMeeting" maxWidth="Infinity" styleClass="quick-action"/>
+                    <Button text="Send Message" onAction="#handleSendMessage" maxWidth="Infinity" styleClass="quick-action"/>
+                    <Button text="Create Channel" onAction="#handleNewChannel" maxWidth="Infinity" styleClass="quick-action"/>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </left>
+    
+    <center>
+        <StackPane fx:id="contentArea">
+            <VBox alignment="CENTER" spacing="20" styleClass="welcome-container">
+                <Label text="Welcome to SmartNexus" styleClass="welcome-title"/>
+                <Label text="Your Collaboration Platform" styleClass="welcome-subtitle"/>
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="Create Meeting" onAction="#handleNewMeeting" styleClass="welcome-button"/>
+                    <Button text="View Channels" onAction="#handleViewChannels" styleClass="welcome-button"/>
+                    <Button text="Browse Messages" onAction="#handleViewMessages" styleClass="welcome-button"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+    
+    <bottom>
+        <HBox styleClass="status-bar" spacing="10">
+            <Label fx:id="statusLabel" text="Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectionStatusLabel" text="Connected"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

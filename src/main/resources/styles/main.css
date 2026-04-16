@@ -1,0 +1,331 @@
+/* SmartNexus Main CSS Stylesheet */
+
+/* Root styles */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: #f5f5f5;
+}
+
+/* Header styles */
+.header {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 0;
+}
+
+.menu-bar {
+    -fx-background-color: #34495e;
+}
+
+.menu-bar .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.menu-bar .menu-button:hover {
+    -fx-background-color: #4a5f7a;
+}
+
+.toolbar {
+    -fx-background-color: #3498db;
+    -fx-padding: 10px;
+    -fx-alignment: center-left;
+}
+
+.primary-button {
+    -fx-background-color: #2980b9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 8 16 8 16;
+}
+
+.primary-button:hover {
+    -fx-background-color: #3498db;
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Sidebar styles */
+.sidebar {
+    -fx-background-color: #ecf0f1;
+    -fx-padding: 10px;
+    -fx-spacing: 10;
+    -fx-pref-width: 200;
+}
+
+.titled-pane {
+    -fx-background-color: #bdc3c7;
+    -fx-border-color: #95a5a6;
+}
+
+.titled-pane .title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.nav-button {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: center-left;
+    -fx-padding: 8 12 8 12;
+}
+
+.nav-button:hover {
+    -fx-background-color: #7f8c8d;
+    -fx-text-fill: white;
+}
+
+.quick-action {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-alignment: center-left;
+    -fx-padding: 6 10 6 10;
+}
+
+.quick-action:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* Welcome screen styles */
+.welcome-container {
+    -fx-alignment: center;
+    -fx-padding: 40;
+}
+
+.welcome-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.welcome-subtitle {
+    -fx-font-size: 18px;
+    -fx-text-fill: #7f8c8d;
+}
+
+.welcome-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 12 24 12 24;
+    -fx-font-size: 14px;
+}
+
+.welcome-button:hover {
+    -fx-background-color: #2ecc71;
+}
+
+/* Status bar styles */
+.status-bar {
+    -fx-background-color: #34495e;
+    -fx-padding: 5 10 5 10;
+    -fx-text-fill: white;
+}
+
+/* Table styles */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Form styles */
+.form-grid {
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+    -fx-padding: 20;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.form-text-field {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+}
+
+.form-text-field:focused {
+    -fx-border-color: #3498db;
+    -fx-border-width: 2;
+}
+
+.form-combo-box {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+}
+
+.form-text-area {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+}
+
+/* Button styles */
+.button {
+    -fx-background-radius: 4;
+    -fx-padding: 8 16 8 16;
+    -fx-font-weight: bold;
+}
+
+.button.default {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.button.default:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button.cancel {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.button.cancel:hover {
+    -fx-background-color: #c0392b;
+}
+
+.button.success {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+
+.button.success:hover {
+    -fx-background-color: #229954;
+}
+
+/* Dialog styles */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* List view styles */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+.list-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Tab pane styles */
+.tab-pane {
+    -fx-background-color: white;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #ecf0f1;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #bdc3c7;
+    -fx-border-color: #95a5a6;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Split pane styles */
+.split-pane {
+    -fx-background-color: #f5f5f5;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: #bdc3c7;
+    -fx-padding: 0 2 0 2;
+}
+
+/* Progress indicator styles */
+.progress-indicator {
+    -fx-accent: #3498db;
+}
+
+/* Hyperlink styles */
+.hyperlink {
+    -fx-text-fill: #3498db;
+    -fx-underline: true;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #2980b9;
+}
+
+/* Tooltip styles */
+.tooltip {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+}
+
+/* Scroll pane styles */
+.scroll-pane {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+.scroll-bar {
+    -fx-background-color: #ecf0f1;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #bdc3c7;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #95a5a6;
+}
+
+/* Alert styles */
+.alert {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+.alert.information .header-panel {
+    -fx-background-color: #3498db;
+}
+
+.alert.warning .header-panel {
+    -fx-background-color: #f39c12;
+}
+
+.alert.error .header-panel {
+    -fx-background-color: #e74c3c;
+}
