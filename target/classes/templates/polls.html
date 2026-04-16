@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Sondages</title>
+</head>
+<body>
+    <th:block layout:fragment="page-title">Command Center 📊</th:block>
+    
+    <div layout:fragment="content">
+        <!-- Polls Header -->
+        <div class="polls-header">
+            <div class="channels-header">
+                <div>
+                    <h1 class="polls-title">Sondages</h1>
+                    <p class="polls-subtitle">Prenez des décisions collectives en temps réel</p>
+                </div>
+                <button class="btn-meme btn-meme-primary" data-bs-toggle="modal" data-bs-target="#newPollModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Nouveau Sondage
+                </button>
+            </div>
+        </div>
+        
+        <!-- Section Title -->
+        <h3 class="mb-4">
+            <i class="bi bi-check-circle-fill text-warning"></i>
+            TOUS LES SONDAGES
+        </h3>
+        
+        <!-- Polls List -->
+        <div class="polls-list">
+            <!-- Poll Card 1 -->
+            <div class="poll-card">
+                <div class="poll-info">
+                    <div class="poll-icon">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+                    <div class="poll-details">
+                        <h3>sjdkahdn...</h3>
+                        <p>
+                            <i class="bi bi-calendar3"></i>
+                            15/02/2025 16:27
+                            <span class="ms-2">
+                                <i class="bi bi-check2-square"></i>
+                                1 vote
+                            </span>
+                        </p>
+                    </div>
+                    <span class="poll-status">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        ACTIF
+                    </span>
+                </div>
+                <div class="poll-actions">
+                    <button class="poll-btn">DÉTAILS</button>
+                    <button class="btn-meme btn-meme-secondary">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Empty State / More polls can be added here -->
+            <div class="dashboard-card text-center py-5" th:if="${polls == null || polls.isEmpty()}">
+                <div class="mb-3">
+                    <i class="bi bi-bar-chart-line" style="font-size: 64px; color: var(--text-muted);"></i>
+                </div>
+                <h4>Aucun sondage pour le moment</h4>
+                <p class="text-muted">Créez votre premier sondage pour engager votre équipe!</p>
+                <button class="btn-meme btn-meme-primary mt-3" data-bs-toggle="modal" data-bs-target="#newPollModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Créer un sondage
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Poll Modal -->
+    <div class="modal fade" id="newPollModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--bg-tertiary);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--bg-tertiary);">
+                    <h5 class="modal-title">📊 Nouveau Sondage</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="pollForm">
+                        <div class="mb-3">
+                            <label class="form-label">Question</label>
+                            <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Votre question...">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Options</label>
+                            <div id="pollOptions">
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">1</span>
+                                    <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Option 1">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">2</span>
+                                    <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Option 2">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-meme btn-meme-secondary btn-sm" onclick="addPollOption()">
+                                <i class="bi bi-plus-lg"></i>
+                                Ajouter option
+                            </button>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date de fin</label>
+                                <input type="date" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Visibilité</label>
+                                <select class="form-select" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                                    <option value="public">🌐 Public</option>
+                                    <option value="private">🔒 Privé</option>
+                                    <option value="channel">📢 Par canal</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--bg-tertiary);">
+                    <button type="button" class="btn-meme btn-meme-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-meme btn-meme-primary" onclick="createPoll()">Créer Sondage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script layout:fragment="scripts">
+        let optionCount = 2;
+        
+        function addPollOption() {
+            optionCount++;
+            const optionsContainer = document.getElementById('pollOptions');
+            const newOption = document.createElement('div');
+            newOption.className = 'input-group mb-2';
+            newOption.innerHTML = `
+                <span class="input-group-text" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">${optionCount}</span>
+                <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Option ${optionCount}">
+                <button type="button" class="btn btn-outline-danger" onclick="this.parentElement.remove()">
+                    <i class="bi bi-trash"></i>
+                </button>
+            `;
+            optionsContainer.appendChild(newOption);
+        }
+        
+        function createPoll() {
+            // TODO: Submit form to /api/polls
+            const form = document.getElementById('pollForm');
+            const formData = new FormData(form);
+            
+            console.log('Creating poll...', Object.fromEntries(formData));
+            
+            alert('Sondage créé avec succès! 📊');
+            $('#newPollModal').modal('hide');
+            
+            // In real implementation:
+            // fetch('/api/polls', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(Object.fromEntries(formData))
+            // })
+        }
+    </script>
+</body>
+</html>

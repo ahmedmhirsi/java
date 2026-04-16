@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Communication Channels</title>
+</head>
+<body>
+    <th:block layout:fragment="page-title">Communication Channels 📡</th:block>
+    
+    <div layout:fragment="content">
+        <!-- Channels Header -->
+        <div class="channels-header">
+            <div>
+                <h1 class="channels-title">Communication Channels</h1>
+                <p class="channels-subtitle">Discussions, vocaux et collaboration en temps réel</p>
+            </div>
+            <div class="channels-actions">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+                <button class="btn-meme btn-meme-primary" data-bs-toggle="modal" data-bs-target="#newChannelModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Nouveau
+                </button>
+                <button class="btn-meme btn-meme-secondary">
+                    <i class="bi bi-funnel"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Channels Grid -->
+        <div class="channels-grid">
+            <!-- Message Channels -->
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">daily - Messages</h3>
+                    <p class="channel-card-desc">Canal de messages pour le meeting: daily</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>2 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vocal Channels -->
+            <div class="channel-card vocal">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-mic"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">daily - Vocal</h3>
+                    <p class="channel-card-desc">Canal vocal pour le meeting: daily</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>0 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-palette"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Design</h3>
+                    <p class="channel-card-desc">UI/UX, maquettes Figma, charte graphique</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>14 messages</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Direction</h3>
+                    <p class="channel-card-desc">Décisions stratégiques et reporting direction</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>10 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Développement</h3>
+                    <p class="channel-card-desc">Discussions techniques, code, revues PR</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>2 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-grid"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Général</h3>
+                    <p class="channel-card-desc">Canal principal de coordination SmartNexus</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>10 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-megaphone"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Marketing & Commercial</h3>
+                    <p class="channel-card-desc">Campagnes, leads, événements B2B</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>10 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">RH & Formation</h3>
+                    <p class="channel-card-desc">Ressources humaines, onboarding, formations</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>10 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">sprint review - Messages</h3>
+                    <p class="channel-card-desc">Canal de messages pour le meeting: sprint review</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>0 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card vocal">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-mic"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">sprint review - Vocal</h3>
+                    <p class="channel-card-desc">Canal vocal pour le meeting: sprint review</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>0 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">Support Client</h3>
+                    <p class="channel-card-desc">Tickets, escalades, SAV clients</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>24 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="channel-card message">
+                <div class="channel-card-header">
+                    <div class="channel-card-icon">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <span class="channel-status">Actif 🟢</span>
+                </div>
+                <div class="channel-card-body">
+                    <h3 class="channel-card-title">test - Messages</h3>
+                    <p class="channel-card-desc">Canal de messages pour le meeting: test</p>
+                </div>
+                <div class="channel-card-footer">
+                    <div class="channel-members">
+                        <i class="bi bi-people"></i>
+                        <span>0 participants</span>
+                    </div>
+                    <div class="channel-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Channel Modal -->
+    <div class="modal fade" id="newChannelModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--bg-tertiary);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--bg-tertiary);">
+                    <h5 class="modal-title">📢 Nouveau Canal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="channelForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nom du canal</label>
+                            <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="ex: Marketing">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-select" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                                <option value="Message">💬 Message</option>
+                                <option value="Vocal">🎙️ Vocal</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Description du canal..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--bg-tertiary);">
+                    <button type="button" class="btn-meme btn-meme-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-meme btn-meme-primary" onclick="createChannel()">Créer Canal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script layout:fragment="scripts">
+        function createChannel() {
+            // TODO: Submit form to /api/channels
+            alert('Canal créé! 📢');
+            $('#newChannelModal').modal('hide');
+        }
+    </script>
+</body>
+</html>

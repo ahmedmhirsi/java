@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.smartnexus.ui.ChannelDialogController"
+            styleClass="dialog-root">
+    <content>
+        <VBox spacing="20" style="-fx-padding: 20; -fx-min-width: 400;">
+            <Label text="Détails du Channel" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            
+            <VBox spacing="8">
+                <Label text="Nom du Channel" style="-fx-text-fill: #a0a4b8; -fx-font-size: 12px;"/>
+                <TextField fx:id="nomField" promptText="ex: General" styleClass="form-field"/>
+            </VBox>
+            
+            <VBox spacing="8">
+                <Label text="Type" style="-fx-text-fill: #a0a4b8; -fx-font-size: 12px;"/>
+                <ComboBox fx:id="typeCombo" maxWidth="Infinity" styleClass="form-field"/>
+            </VBox>
+            
+            <VBox spacing="8">
+                <Label text="Description" style="-fx-text-fill: #a0a4b8; -fx-font-size: 12px;"/>
+                <TextArea fx:id="descriptionField" promptText="Décrivez l'utilisation de ce canal..." prefRowCount="3" styleClass="form-field"/>
+            </VBox>
+        </VBox>
+    </content>
+    <buttonTypes>
+        <ButtonType fx:id="saveButtonType" text="Enregistrer" buttonData="OK_DONE"/>
+        <ButtonType fx:id="cancelButtonType" text="Annuler" buttonData="CANCEL_CLOSE"/>
+    </buttonTypes>
+</DialogPane>
