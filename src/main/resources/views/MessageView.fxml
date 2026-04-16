@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartnexus.ui.MessageViewController"
+      spacing="25" style="-fx-padding: 30;">
+    
+    <VBox spacing="5" alignment="CENTER_LEFT">
+        <Label text="Messages Récent" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label text="Historique des discussions" style="-fx-text-fill: #a0a4b8; -fx-font-size: 13px;"/>
+    </VBox>
+    
+    <VBox VBox.vgrow="ALWAYS" styleClass="card" spacing="15">
+        <ListView fx:id="messageListView" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;"/>
+        
+        <HBox spacing="15" alignment="CENTER">
+            <TextField fx:id="messageInput" HBox.hgrow="ALWAYS" promptText="Écrivez un message..." styleClass="form-field"/>
+            <Button text="Envoyer" onAction="#handleSendMessage" styleClass="button-primary"/>
+        </HBox>
+    </VBox>
+    
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Supprimer" onAction="#handleDeleteSelected" styleClass="button-secondary" style="-fx-text-fill: #ef4444;"/>
+        <Button text="Actualiser" onAction="#refreshMessages" styleClass="button-secondary"/>
+    </HBox>
+</VBox>

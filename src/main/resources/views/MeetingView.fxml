@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartnexus.ui.MeetingViewController"
+      spacing="25" style="-fx-padding: 30;">
+    
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="5">
+            <Label text="Calendrier des Meetings" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Visualisez et gérez vos réunions planifiées" style="-fx-text-fill: #a0a4b8; -fx-font-size: 13px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Exporter PDF" styleClass="button-secondary" style="-fx-font-size: 12px;"/>
+            <Button text="+ Nouveau Meeting" onAction="#handleNewMeeting" styleClass="button-primary"/>
+        </HBox>
+    </HBox>
+    
+    <VBox VBox.vgrow="ALWAYS" styleClass="card">
+        <TableView fx:id="meetingTable" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50" style="-fx-alignment: CENTER-LEFT;"/>
+                <TableColumn fx:id="colTitle" text="Titre" prefWidth="250"/>
+                <TableColumn fx:id="colDate" text="Date &amp; Heure" prefWidth="180"/>
+                <TableColumn fx:id="colDuration" text="Durée (min)" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Modifier" onAction="#handleEditMeeting" styleClass="button-secondary"/>
+        <Button text="Annuler le Meeting" onAction="#handleDeleteMeeting" styleClass="button-secondary" style="-fx-text-fill: #ef4444;"/>
+        <Button text="Actualiser" onAction="#refreshMeetings" styleClass="button-secondary"/>
+    </HBox>
+</VBox>

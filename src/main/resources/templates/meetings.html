@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Meetings</title>
+</head>
+<body>
+    <th:block layout:fragment="page-title">Meetings 📹</th:block>
+    
+    <div layout:fragment="content">
+        <!-- Meetings Header -->
+        <div class="meetings-header">
+            <div class="meetings-title-section">
+                <div>
+                    <h1 class="meetings-title">Meetings</h1>
+                    <p class="meetings-subtitle">Planifiez et gérez vos réunions d'équipe</p>
+                </div>
+                <button class="btn-meme btn-meme-primary" data-bs-toggle="modal" data-bs-target="#newMeetingModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Nouveau Meeting
+                </button>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="meetings-toolbar">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Rechercher par titre...">
+                </div>
+                <div class="meetings-filters">
+                    <button class="filter-btn">Trier par: <strong>Date</strong></button>
+                    <button class="filter-btn">Titre</button>
+                    <button class="filter-btn">Statut</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Meetings Grid -->
+        <div class="meetings-grid">
+            <!-- Meeting Card 1 -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon">
+                        <i class="bi bi-camera-video"></i>
+                    </div>
+                    <span class="meeting-status planned">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        Planifié
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">Revue de projet SmartNexus</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>15/04/2026 à 16:30</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                45 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link">
+                        <i class="bi bi-link-45deg"></i>
+                        Lien Meet
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meeting Card 2 -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon" style="background: var(--gradient-blue);">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <span class="meeting-status planned">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        Planifié
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">Revue Sécurité & RGPD</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>08/03/2026 à 06:47</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                60 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link">
+                        <i class="bi bi-link-45deg"></i>
+                        Lien Meet
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meeting Card 3 -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon" style="background: var(--gradient-orange);">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                    <span class="meeting-status planned">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        Planifié
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">Comité Direction Q1 2026</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>04/03/2026 à 06:47</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                90 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link">
+                        <i class="bi bi-link-45deg"></i>
+                        Lien Meet
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meeting Card 4 - In Progress -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <span class="meeting-status in-progress">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        En cours
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">daily</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>16/04/2026 à 09:00</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                20 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link" style="background: var(--accent-green); color: white;">
+                        <i class="bi bi-broadcast"></i>
+                        Rejoindre
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meeting Card 5 -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </div>
+                    <span class="meeting-status planned">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        Planifié
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">Rétrospective Sprint 4</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>01/03/2026 à 06:47</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                45 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link">
+                        <i class="bi bi-link-45deg"></i>
+                        Lien Meet
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meeting Card 6 -->
+            <div class="meeting-card">
+                <div class="meeting-card-header">
+                    <div class="meeting-card-icon" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <span class="meeting-status planned">
+                        <i class="bi bi-circle-fill" style="font-size: 6px;"></i>
+                        Planifié
+                    </span>
+                </div>
+                <div class="meeting-card-body">
+                    <h3 class="meeting-title">Démo Client Paulina Group</h3>
+                    <div class="meeting-meta">
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-calendar3"></i>
+                            <span>26/02/2026 à 06:47</span>
+                        </div>
+                        <div class="meeting-meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span class="meeting-duration">
+                                <i class="bi bi-hourglass"></i>
+                                60 min
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card-footer">
+                    <a href="#" class="meeting-link">
+                        <i class="bi bi-link-45deg"></i>
+                        Lien Meet
+                    </a>
+                    <div class="meeting-actions">
+                        <button class="meeting-action-btn" title="Voir">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="meeting-action-btn" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Meeting Modal -->
+    <div class="modal fade" id="newMeetingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--bg-tertiary);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--bg-tertiary);">
+                    <h5 class="modal-title">🎥 Nouveau Meeting</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="meetingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Titre</label>
+                            <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Nom du meeting...">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Heure</label>
+                                <input type="time" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Durée (minutes)</label>
+                            <input type="number" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" value="30">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Agenda</label>
+                            <textarea class="form-control" rows="3" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Points à discuter..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--bg-tertiary);">
+                    <button type="button" class="btn-meme btn-meme-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-meme btn-meme-primary" onclick="createMeeting()">Planifier</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script layout:fragment="scripts">
+        function createMeeting() {
+            // TODO: Submit form to /api/meetings
+            const form = document.getElementById('meetingForm');
+            const formData = new FormData(form);
+            
+            // Simulate API call
+            console.log('Creating meeting...', Object.fromEntries(formData));
+            
+            alert('Meeting planifié avec succès! 🎉');
+            $('#newMeetingModal').modal('hide');
+            
+            // In real implementation:
+            // fetch('/api/meetings', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(Object.fromEntries(formData))
+            // })
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Dashboard - Collaboration Matrix</title>
+</head>
+<body>
+    <th:block layout:fragment="page-title">Collaboration Matrix 🔥</th:block>
+    
+    <div layout:fragment="content">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Collaboration Matrix</h1>
+            <p class="dashboard-subtitle">Track team productivity & engagement metrics</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <span class="stat-label">📊 Total Transmissions</span>
+                <div class="stat-value">107</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up-right"></i>
+                    <span>+12% vs last week</span>
+                </div>
+            </div>
+            
+            <div class="stat-card success">
+                <span class="stat-label">✅ Active Sessions</span>
+                <div class="stat-value">12</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up-right"></i>
+                    <span>+3 new today</span>
+                </div>
+            </div>
+            
+            <div class="stat-card warning">
+                <span class="stat-label">⏰ Pending Actions</span>
+                <div class="stat-value">8</div>
+                <div class="stat-change negative">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span>Needs attention</span>
+                </div>
+            </div>
+            
+            <div class="stat-card info">
+                <span class="stat-label">🎯 Engagement Score</span>
+                <div class="stat-value">94%</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up-right"></i>
+                    <span>Top performance!</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div class="dashboard-left">
+                <!-- Collaboration Chart -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="bi bi-pie-chart"></i>
+                            Signal Distribution
+                        </h2>
+                        <button class="btn-meme btn-meme-secondary">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                    </div>
+                    <div class="collab-chart">
+                        <div class="chart-donut">
+                            <div class="chart-label">
+                                <div class="chart-value">85%</div>
+                                <div class="chart-text">Efficiency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Internal Topics -->
+                <div class="dashboard-card mt-4">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="bi bi-tags"></i>
+                            Internal Topics
+                        </h2>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="badge bg-primary me-2 mb-2">#Back Your IR</span>
+                        <span class="badge bg-success me-2 mb-2">#Mission big IR</span>
+                        <span class="badge bg-warning me-2 mb-2">#Backbot</span>
+                        <span class="badge bg-info me-2 mb-2">#Holidays ups</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="dashboard-right">
+                <!-- Channel Velocity -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="bi bi-lightning-charge"></i>
+                            Channel Velocity ⚡
+                        </h2>
+                    </div>
+                    <div class="channel-list">
+                        <div class="channel-item">
+                            <div class="channel-info">
+                                <div class="channel-icon blue">💬</div>
+                                <div class="channel-details">
+                                    <h4>Développement</h4>
+                                    <p>Technical discussions</p>
+                                </div>
+                            </div>
+                            <span class="channel-rank">#1 🔥</span>
+                        </div>
+                        
+                        <div class="channel-item">
+                            <div class="channel-info">
+                                <div class="channel-icon green">📢</div>
+                                <div class="channel-details">
+                                    <h4>Direction</h4>
+                                    <p>Strategic decisions</p>
+                                </div>
+                            </div>
+                            <span class="channel-rank">#2 📈</span>
+                        </div>
+                        
+                        <div class="channel-item">
+                            <div class="channel-info">
+                                <div class="channel-icon purple">📊</div>
+                                <div class="channel-details">
+                                    <h4>Marketing & Commercial</h4>
+                                    <p>Campaigns & leads</p>
+                                </div>
+                            </div>
+                            <span class="channel-rank">#3 📊</span>
+                        </div>
+                        
+                        <div class="channel-item">
+                            <div class="channel-info">
+                                <div class="channel-icon orange">🎙️</div>
+                                <div class="channel-details">
+                                    <h4>On Air / Prod</h4>
+                                    <p>Production status</p>
+                                </div>
+                            </div>
+                            <span class="channel-rank">#4 🎧</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Grid -->
+        <div class="dashboard-card mt-4">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="bi bi-grid"></i>
+                    Operations Interface
+                </h2>
+            </div>
+            <div class="action-grid">
+                <div class="action-card hover-glow" onclick="location.href='/channels'">
+                    <div class="action-icon">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <span class="action-label">CHANNELS</span>
+                </div>
+                
+                <div class="action-card hover-glow" onclick="location.href='/meetings'">
+                    <div class="action-icon">
+                        <i class="bi bi-camera-video"></i>
+                    </div>
+                    <span class="action-label">MESSAGES</span>
+                </div>
+                
+                <div class="action-card hover-glow">
+                    <div class="action-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <span class="action-label">ANALYTICS</span>
+                </div>
+                
+                <div class="action-card hover-glow">
+                    <div class="action-icon">
+                        <i class="bi bi-sliders"></i>
+                    </div>
+                    <span class="action-label">CONFIG</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

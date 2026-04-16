@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.smartnexus.ui.MeetingDialogController"
+            styleClass="dialog-root" prefWidth="600">
+    <content>
+        <VBox spacing="30" alignment="CENTER">
+            <padding>
+                <Insets top="40" right="60" bottom="40" left="60"/>
+            </padding>
+            
+            <!-- Header Section -->
+            <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity">
+                <Label text="COLLABORATION" style="-fx-text-fill: #646a86; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+                <Label text="Créer un Meeting" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+            </VBox>
+            
+            <!-- Info Banner -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="info-banner" maxWidth="Infinity">
+                <Label text="ⓘ" style="-fx-text-fill: #3d84f5; -fx-font-size: 16px;"/>
+                <Label text="Un lien de visioconférence (Jitsi Meet) sera généré automatiquement après création. Les channels vocal et message seront créés." wrapText="true"/>
+            </HBox>
+            
+            <!-- Form Grid -->
+            <VBox spacing="20" maxWidth="Infinity">
+                <!-- Title Field -->
+                <VBox spacing="8">
+                    <HBox spacing="4">
+                        <Label text="TITRE DE LA RÉUNION" styleClass="form-label-cyber"/>
+                        <Label text="*" styleClass="form-label-cyber, form-label-required"/>
+                    </HBox>
+                    <TextField fx:id="titreField" promptText="ex: Daily Stand-up, Sprint Review..." styleClass="form-field"/>
+                </VBox>
+                
+                <!-- Date and Duration Row -->
+                <HBox spacing="20">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox spacing="4">
+                            <Label text="DATE ET HEURE" styleClass="form-label-cyber"/>
+                            <Label text="*" styleClass="form-label-cyber, form-label-required"/>
+                        </HBox>
+                        <DatePicker fx:id="datePicker" maxWidth="Infinity" styleClass="form-field"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <HBox spacing="4">
+                            <Label text="DURÉE (MINUTES)" styleClass="form-label-cyber"/>
+                            <Label text="*" styleClass="form-label-cyber, form-label-required"/>
+                        </HBox>
+                        <TextField fx:id="dureeField" promptText="30, 60..." styleClass="form-field"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Agenda Field -->
+                <VBox spacing="8">
+                    <Label text="AGENDA / DESCRIPTION" styleClass="form-label-cyber"/>
+                    <TextArea fx:id="agendaField" promptText="Points à aborder..." prefRowCount="4" styleClass="form-field"/>
+                </VBox>
+                
+                <!-- Status Field -->
+                <VBox spacing="8">
+                    <HBox spacing="4">
+                        <Label text="STATUT" styleClass="form-label-cyber"/>
+                        <Label text="*" styleClass="form-label-cyber, form-label-required"/>
+                    </HBox>
+                    <ComboBox fx:id="statutCombo" maxWidth="Infinity" styleClass="form-field, combo-box-cyber"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                <Button fx:id="createButton" text="⊕ Créer le Meeting" styleClass="button-primary" style="-fx-pref-width: 180;"/>
+                <Button fx:id="cancelButton" text="Annuler" styleClass="button-secondary" style="-fx-pref-width: 100;"/>
+            </HBox>
+        </VBox>
+    </content>
+</DialogPane>

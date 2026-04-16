@@ -1,6 +1,7 @@
 package com.smartnexus.entity;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -137,18 +138,18 @@ public class MarketingPerformance {
 
     public BigDecimal calculateCostPerLead() {
         if (totalLeads == 0) return BigDecimal.ZERO;
-        return totalSpent.divide(new BigDecimal(totalLeads), 2, BigDecimal.ROUND_HALF_UP);
+        return totalSpent.divide(new BigDecimal(totalLeads), 2, RoundingMode.HALF_UP);
     }
 
     public BigDecimal calculateCostPerConversion() {
         if (totalConversions == 0) return BigDecimal.ZERO;
-        return totalSpent.divide(new BigDecimal(totalConversions), 2, BigDecimal.ROUND_HALF_UP);
+        return totalSpent.divide(new BigDecimal(totalConversions), 2, RoundingMode.HALF_UP);
     }
 
     public BigDecimal calculateROI(BigDecimal revenueFromConversions) {
         if (totalSpent.compareTo(BigDecimal.ZERO) == 0) return BigDecimal.ZERO;
         return revenueFromConversions.subtract(totalSpent)
-                                   .divide(totalSpent, 4, BigDecimal.ROUND_HALF_UP)
+                                   .divide(totalSpent, 4, RoundingMode.HALF_UP)
                                    .multiply(new BigDecimal("100"));
     }
 

@@ -5,13 +5,20 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>
+        <relativePath/>
+    </parent>
+
     <groupId>com.smartnexus</groupId>
     <artifactId>smartnexus-app</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>SmartNexus Application</name>
-    <description>SmartNexus collaboration platform with JDBC, JavaFX and unit testing</description>
+    <description>SmartNexus collaboration platform with JDBC, JavaFX, Spring Boot and unit testing</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -74,6 +81,25 @@
             <artifactId>junit-jupiter-params</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <!-- Spring Boot Web (for web controllers) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf (for web templates) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf Layout Dialect -->
+        <dependency>
+            <groupId>nz.net.ultraq.thymeleaf</groupId>
+            <artifactId>thymeleaf-layout-dialect</artifactId>
+            <version>3.3.0</version>
         </dependency>
 
         <!-- Testcontainers for integration testing -->

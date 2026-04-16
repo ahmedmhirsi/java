@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.smartnexus.ui.WelcomeViewController" 
+      spacing="40" style="-fx-padding: 40; -fx-background-color: #0a0c12;">
+    
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="15">
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="status-indicator">
+                <Circle radius="3" fill="#00e5ff"/>
+                <Label text="SYSTEM ONLINE" style="-fx-text-fill: #00e5ff; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 2px;"/>
+            </HBox>
+            <HBox spacing="15" alignment="BASELINE_LEFT">
+                <Label text="Collaboration" styleClass="title-cyber"/>
+                <Label text="Matrix" styleClass="title-cyber, matrix-text"/>
+            </HBox>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox alignment="CENTER_RIGHT" spacing="10">
+            <Button text="+ INITIALIZE MEETING" onAction="#handleNewMeeting" styleClass="button-primary" style="-fx-background-color: transparent; -fx-border-color: rgba(255,255,255,0.2); -fx-border-radius: 4; -fx-font-size: 11px;"/>
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Label text="RANKINGS" style="-fx-text-fill: #646a86; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    
+    <!-- Main Content Split -->
+    <HBox spacing="50" VBox.vgrow="ALWAYS">
+        <!-- Dashboard Left: Scheduled Uplinks -->
+        <VBox spacing="30" HBox.hgrow="ALWAYS" maxWidth="500">
+            <VBox spacing="20">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <HBox styleClass="badge-imminent">
+                        <Label text="• IMMINENT SESSION"/>
+                    </HBox>
+                </HBox>
+                <VBox spacing="5">
+                    <Label text="No Scheduled Uplinks" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    <Label text="Standby mode active." style="-fx-text-fill: #646a86; -fx-font-size: 13px;"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Circular Gauges Visualization -->
+            <HBox spacing="40" alignment="CENTER_LEFT">
+                <StackPane>
+                    <Circle radius="50" fill="transparent" stroke="rgba(255,255,255,0.05)" strokeWidth="8"/>
+                    <Arc radiusX="50" radiusY="50" startAngle="90" length="-270" type="OPEN" fill="transparent" stroke="#3d84f5" strokeWidth="8" strokeLineCap="ROUND"/>
+                    <VBox alignment="CENTER">
+                        <Label text="⚡" style="-fx-font-size: 20px;"/>
+                    </VBox>
+                </StackPane>
+                <StackPane>
+                    <Circle radius="35" fill="transparent" stroke="rgba(255,255,255,0.05)" strokeWidth="6"/>
+                    <Arc radiusX="35" radiusY="35" startAngle="90" length="-120" type="OPEN" fill="transparent" stroke="#ffab40" strokeWidth="6" strokeLineCap="ROUND"/>
+                    <VBox alignment="CENTER">
+                        <Label text="⬇" style="-fx-font-size: 14px; -fx-text-fill: #ffab40;"/>
+                    </VBox>
+                </StackPane>
+            </HBox>
+            
+            <!-- Topics Section -->
+            <VBox spacing="15">
+                <Label text="NEURAL TOPICS" style="-fx-text-fill: #646a86; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <FlowPane hgap="10" vgap="10">
+                    <Label text="#task_force (8)" styleClass="topic-tag"/>
+                    <Label text="#decision_log (2)" styleClass="topic-tag" style="-fx-text-fill: #10b981; -fx-border-color: rgba(16, 185, 129, 0.3);"/>
+                    <Label text="#critical" styleClass="topic-tag" style="-fx-text-fill: #9d27b0; -fx-border-color: rgba(157, 39, 176, 0.3);"/>
+                    <Label text="#debug_ops" styleClass="topic-tag" style="-fx-text-fill: #ef4444; -fx-border-color: rgba(239, 68, 68, 0.3);"/>
+                </FlowPane>
+            </VBox>
+        </VBox>
+        
+        <!-- Dashboard Right: Channel Velocity -->
+        <VBox spacing="30" HBox.hgrow="ALWAYS">
+            <VBox spacing="20">
+                <Label text="CHANNEL VELOCITY" style="-fx-text-fill: #646a86; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <VBox spacing="15">
+                    <VBox spacing="8" styleClass="velocity-bar">
+                        <HBox>
+                            <Label text="#Design" style="-fx-text-fill: #a0a4b8; -fx-font-size: 11px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="84%" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                        </HBox>
+                        <ProgressBar progress="0.84" maxWidth="Infinity" prefHeight="4"/>
+                    </VBox>
+                    <VBox spacing="8" styleClass="velocity-bar">
+                        <HBox>
+                            <Label text="#Direction" style="-fx-text-fill: #a0a4b8; -fx-font-size: 11px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="42%" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                        </HBox>
+                        <ProgressBar progress="0.42" maxWidth="Infinity" prefHeight="4"/>
+                    </VBox>
+                    <VBox spacing="8" styleClass="velocity-bar">
+                        <HBox>
+                            <Label text="#Marketing" style="-fx-text-fill: #a0a4b8; -fx-font-size: 11px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label text="15%" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+                        </HBox>
+                        <ProgressBar progress="0.15" maxWidth="Infinity" prefHeight="4"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="107" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;"/>
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="TOTAL" style="-fx-text-fill: #646a86; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                    <Label text="TRANSMISSIONS" style="-fx-text-fill: #646a86; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="+ 24%" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-background-color: rgba(16, 185, 129, 0.1); -fx-padding: 3 8; -fx-background-radius: 4;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    
+    <!-- Operations Interface (Bottom Row) -->
+    <VBox spacing="20">
+        <Label text="OPERATIONS INTERFACE" style="-fx-text-fill: #646a86; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+        <HBox spacing="20">
+            <VBox styleClass="ops-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleViewChannels">
+                <Label text="📁" style="-fx-font-size: 24px;"/>
+                <Label text="CHANNELS" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+            </VBox>
+            <VBox styleClass="ops-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleViewMessages">
+                <Label text="💬" style="-fx-font-size: 24px;"/>
+                <Label text="MESSAGES" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+            </VBox>
+            <VBox styleClass="ops-card" HBox.hgrow="ALWAYS">
+                <Label text="📊" style="-fx-font-size: 24px;"/>
+                <Label text="ANALYTICS" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+            </VBox>
+            <VBox styleClass="ops-card" HBox.hgrow="ALWAYS">
+                <Label text="⚙" style="-fx-font-size: 24px;"/>
+                <Label text="CONFIG" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    
+</VBox>

@@ -73,7 +73,7 @@ public class Reclamation {
     }
 
     public void setStatut(String statut) {
-        this.statut = stat;
+        this.statut = statut;
     }
 
     public String getPriorite() {
@@ -161,7 +161,7 @@ public class Reclamation {
         return "Résolu".equals(statut) || "Resolved".equals(statut);
     }
 
-    public boolean isFermé() {
+    public boolean isFerme() {
         return "Fermé".equals(statut) || "Closed".equals(statut);
     }
 
@@ -169,7 +169,7 @@ public class Reclamation {
         return "Urgent".equals(priorite) || "High".equals(priorite);
     }
 
-    public boolean isAssigné() {
+    public boolean isAssigne() {
         return assigneA != null;
     }
 

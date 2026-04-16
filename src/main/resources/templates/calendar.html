@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Calendrier des Meetings</title>
+</head>
+<body>
+    <th:block layout:fragment="page-title">Command Center 📅</th:block>
+    
+    <div layout:fragment="content">
+        <!-- Calendar Header -->
+        <div class="calendar-header">
+            <div>
+                <h1 class="calendar-title">Calendrier des Meetings</h1>
+                <p class="calendar-subtitle">Visualisez et gérez vos réunions</p>
+            </div>
+            <div class="calendar-actions">
+                <button class="btn-meme btn-meme-secondary">
+                    <i class="bi bi-download"></i>
+                    Exporter
+                </button>
+                <button class="btn-meme btn-meme-primary" data-bs-toggle="modal" data-bs-target="#newMeetingModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Nouveau Meeting
+                </button>
+            </div>
+        </div>
+        
+        <!-- Calendar Stats -->
+        <div class="calendar-stats">
+            <div class="calendar-stat-card">
+                <div class="stat-icon blue">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>0</h3>
+                    <p>AUJOURD'HUI</p>
+                </div>
+            </div>
+            
+            <div class="calendar-stat-card">
+                <div class="stat-icon green">
+                    <i class="bi bi-play-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>1</h3>
+                    <p>EN COURS</p>
+                </div>
+            </div>
+            
+            <div class="calendar-stat-card">
+                <div class="stat-icon orange">
+                    <i class="bi bi-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>0</h3>
+                    <p>À VENIR</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar Widget -->
+        <div class="calendar-widget">
+            <!-- Calendar Navigation -->
+            <div class="calendar-nav">
+                <div class="calendar-nav-buttons">
+                    <button class="calendar-nav-btn" onclick="previousMonth()">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="calendar-nav-btn" onclick="goToToday()">
+                        Aujourd'hui
+                    </button>
+                    <button class="calendar-nav-btn" onclick="nextMonth()">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <h2 class="calendar-month">avril 2026</h2>
+            </div>
+            
+            <!-- View Tabs -->
+            <div class="calendar-view-tabs">
+                <button class="view-tab active">MOIS</button>
+                <button class="view-tab">SEMAINE</button>
+                <button class="view-tab">JOUR</button>
+                <button class="view-tab">LISTE</button>
+            </div>
+            
+            <!-- Calendar Table -->
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>LUN</th>
+                        <th>MAR</th>
+                        <th>MER</th>
+                        <th>JEU</th>
+                        <th>VEN</th>
+                        <th>SAM</th>
+                        <th>DIM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="calendar-day other-month">30</span></td>
+                        <td><span class="calendar-day other-month">31</span></td>
+                        <td><span class="calendar-day">1</span></td>
+                        <td><span class="calendar-day">2</span></td>
+                        <td><span class="calendar-day">3</span></td>
+                        <td><span class="calendar-day">4</span></td>
+                        <td><span class="calendar-day">5</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="calendar-day">6</span></td>
+                        <td><span class="calendar-day">7</span></td>
+                        <td><span class="calendar-day">8</span></td>
+                        <td><span class="calendar-day">9</span></td>
+                        <td><span class="calendar-day">10</span></td>
+                        <td><span class="calendar-day">11</span></td>
+                        <td><span class="calendar-day">12</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="calendar-day">13</span></td>
+                        <td><span class="calendar-day">14</span></td>
+                        <td>
+                            <span class="calendar-day">15</span>
+                            <div class="calendar-event">16:30 Revue de projet Sm...</div>
+                        </td>
+                        <td><span class="calendar-day today">16</span></td>
+                        <td><span class="calendar-day">17</span></td>
+                        <td><span class="calendar-day">18</span></td>
+                        <td><span class="calendar-day">19</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="calendar-day">20</span></td>
+                        <td><span class="calendar-day">21</span></td>
+                        <td><span class="calendar-day">22</span></td>
+                        <td><span class="calendar-day">23</span></td>
+                        <td><span class="calendar-day">24</span></td>
+                        <td><span class="calendar-day">25</span></td>
+                        <td><span class="calendar-day">26</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="calendar-day">27</span></td>
+                        <td><span class="calendar-day">28</span></td>
+                        <td><span class="calendar-day">29</span></td>
+                        <td><span class="calendar-day">30</span></td>
+                        <td><span class="calendar-day other-month">1</span></td>
+                        <td><span class="calendar-day other-month">2</span></td>
+                        <td><span class="calendar-day other-month">3</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- New Meeting Modal -->
+    <div class="modal fade" id="newMeetingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--bg-card); border: 1px solid var(--bg-tertiary);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--bg-tertiary);">
+                    <h5 class="modal-title">🎥 Nouveau Meeting</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="meetingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Titre</label>
+                            <input type="text" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Nom du meeting...">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Durée (min)</label>
+                                <input type="number" class="form-control" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" value="30">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Agenda</label>
+                            <textarea class="form-control" rows="3" style="background: var(--bg-tertiary); border: 1px solid var(--bg-tertiary); color: var(--text-primary);" placeholder="Points à discuter..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--bg-tertiary);">
+                    <button type="button" class="btn-meme btn-meme-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-meme btn-meme-primary" onclick="createMeeting()">Créer Meeting</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script layout:fragment="scripts">
+        function previousMonth() {
+            console.log('Previous month');
+        }
+        
+        function nextMonth() {
+            console.log('Next month');
+        }
+        
+        function goToToday() {
+            console.log('Go to today');
+        }
+        
+        function createMeeting() {
+            // TODO: Submit form to /api/meetings
+            alert('Meeting créé! 🎉');
+            $('#newMeetingModal').modal('hide');
+        }
+    </script>
+</body>
+</html>

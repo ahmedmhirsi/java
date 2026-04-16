@@ -1,6 +1,7 @@
 package com.smartnexus.entity;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -97,7 +98,7 @@ public class MarketingBudget {
         if (plannedAmount.compareTo(BigDecimal.ZERO) == 0) {
             return BigDecimal.ZERO;
         }
-        return actualAmount.divide(plannedAmount, 4, BigDecimal.ROUND_HALF_UP)
+        return actualAmount.divide(plannedAmount, 4, RoundingMode.HALF_UP)
                           .multiply(new BigDecimal("100"));
     }
 

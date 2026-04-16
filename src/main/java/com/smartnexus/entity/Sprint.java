@@ -1,5 +1,6 @@
 package com.smartnexus.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -10,8 +11,8 @@ import java.util.Objects;
 public class Sprint {
     private int id;
     private String nom;
-    private java.time.LocalDate dateDebut;
-    private java.time.LocalDate dateFin;
+    private LocalDate dateDebut;
+    private LocalDate dateFin;
     private String statut;
     private String objectif;
     private LocalDateTime createdAt;
@@ -22,7 +23,7 @@ public class Sprint {
 
     public Sprint() {}
 
-    public Sprint(int id, String nom, java.time.LocalDate dateDebut, java.time.LocalDate dateFin,
+    public Sprint(int id, String nom, LocalDate dateDebut, LocalDate dateFin,
                  String statut, String objectif, LocalDateTime createdAt, LocalDateTime updatedAt,
                  Integer projetId, String description, Integer storyPoints) {
         this.id = id;
@@ -55,19 +56,19 @@ public class Sprint {
         this.nom = nom;
     }
 
-    public java.time.LocalDate getDateDebut() {
+    public LocalDate getDateDebut() {
         return dateDebut;
     }
 
-    public void setDateDebut(java.time.LocalDate dateDebut) {
+    public void setDateDebut(LocalDate dateDebut) {
         this.dateDebut = dateDebut;
     }
 
-    public java.time.LocalDate getDateFin() {
+    public LocalDate getDateFin() {
         return dateFin;
     }
 
-    public void setDateFin(java.time.LocalDate dateFin) {
+    public void setDateFin(LocalDate dateFin) {
         this.dateFin = dateFin;
     }
 
@@ -76,7 +77,7 @@ public class Sprint {
     }
 
     public void setStatut(String statut) {
-        this.statut = stat;
+        this.statut = statut;
     }
 
     public String getObjectif() {
@@ -142,7 +143,7 @@ public class Sprint {
     }
 
     public boolean isDelayed() {
-        java.time.LocalDate today = java.time.LocalDate.now();
+        LocalDate today = LocalDate.now();
         return dateFin != null && today.isAfter(dateFin) && !isCompleted();
     }
 

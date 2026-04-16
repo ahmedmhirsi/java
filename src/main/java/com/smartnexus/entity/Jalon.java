@@ -1,5 +1,6 @@
 package com.smartnexus.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -11,8 +12,8 @@ public class Jalon {
     private int id;
     private String titre;
     private String description;
-    private java.time.LocalDate datePrevue;
-    private java.time.LocalDate dateEffective;
+    private LocalDate datePrevue;
+    private LocalDate dateEffective;
     private String statut;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -22,8 +23,8 @@ public class Jalon {
 
     public Jalon() {}
 
-    public Jalon(int id, String titre, String description, java.time.LocalDate datePrevue,
-                 java.time.LocalDate dateEffective, String statut, LocalDateTime createdAt,
+    public Jalon(int id, String titre, String description, LocalDate datePrevue,
+                 LocalDate dateEffective, String statut, LocalDateTime createdAt,
                  LocalDateTime updatedAt, Integer projetId, String priorite, String responsable) {
         this.id = id;
         this.titre = titre;
@@ -63,19 +64,19 @@ public class Jalon {
         this.description = description;
     }
 
-    public java.time.LocalDate getDatePrevue() {
+    public LocalDate getDatePrevue() {
         return datePrevue;
     }
 
-    public void setDatePrevue(java.time.LocalDate datePrevue) {
+    public void setDatePrevue(LocalDate datePrevue) {
         this.datePrevue = datePrevue;
     }
 
-    public java.time.LocalDate getDateEffective() {
+    public LocalDate getDateEffective() {
         return dateEffective;
     }
 
-    public void setDateEffective(java.time.LocalDate dateEffective) {
+    public void setDateEffective(LocalDate dateEffective) {
         this.dateEffective = dateEffective;
     }
 
@@ -84,7 +85,7 @@ public class Jalon {
     }
 
     public void setStatut(String statut) {
-        this.statut = stat;
+        this.statut = statut;
     }
 
     public LocalDateTime getCreatedAt() {
@@ -134,13 +135,13 @@ public class Jalon {
 
     public boolean isDelayed() {
         if (datePrevue == null || isCompleted()) return false;
-        java.time.LocalDate today = java.time.LocalDate.now();
+        LocalDate today = LocalDate.now();
         return today.isAfter(datePrevue);
     }
 
     public long getDelayInDays() {
         if (!isDelayed()) return 0;
-        return java.time.Duration.between(datePrevue.atStartOfDay(), java.time.LocalDate.now().atStartOfDay()).toDays();
+        return java.time.Duration.between(datePrevue.atStartOfDay(), LocalDate.now().atStartOfDay()).toDays();
     }
 
     @Override
